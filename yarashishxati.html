@@ -1,0 +1,790 @@
+<title>Sizga kichik bir maktub bor...</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans (nafis va zamonaviy uslub) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(251, 231, 236, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 82% 80%, rgba(235, 228, 245, 0.65) 0%, transparent 48%),
+                linear-gradient(135deg, #FFF9F5 0%, #FBE7EC 50%, #F5F0F9 100%);
+            background-size: 200% 200%;
+            animation: gradientBG 16s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: #4A3B40;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Orqa fondagi mayin gulbarg va uchqunlar */
+        .bg-dust {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            border-radius: 9999px;
+            opacity: 0.45;
+            animation: floatUpDust linear infinite;
+        }
+
+        .bg-dust.petal {
+            border-radius: 65% 35% 65% 35%;
+            transform: rotate(35deg);
+        }
+
+        @keyframes floatUpDust {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { opacity: 0.55; }
+            85% { opacity: 0.45; }
+            100% {
+                transform: translateY(-10vh) rotate(140deg) scale(1.05);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism karta */
+        .glass-card {
+            background: rgba(255, 251, 249, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 
+                0 22px 52px rgba(216, 140, 154, 0.16),
+                0 4px 16px rgba(164, 142, 180, 0.1);
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+        }
+
+        .title-font {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Shaxsiy maktub uchun alohida, o'qishga qulay shrift va bezak */
+        .letter-font {
+            font-family: 'Lora', Georgia, serif;
+        }
+
+        .personal-letter-box {
+            background: #FFFDF9;
+            border-left: 4px solid #D88C9A;
+            box-shadow: inset 0 1px 6px rgba(182, 114, 129, 0.06), 0 4px 18px rgba(182, 114, 129, 0.08);
+            scrollbar-width: thin;
+            scrollbar-color: #E5C2CB transparent;
+        }
+
+        .personal-letter-box::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .personal-letter-box::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .personal-letter-box::-webkit-scrollbar-thumb {
+            background-color: #E5C2CB;
+            border-radius: 9999px;
+        }
+
+        /* Konvert (Xat) animatsiyasi */
+        .envelope-wrapper {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s ease, opacity 0.45s ease;
+            z-index: 20;
+        }
+
+        .envelope-wrapper:hover .envelope {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 54px rgba(182, 114, 129, 0.22);
+        }
+
+        .envelope {
+            position: relative;
+            width: min(326px, 85vw);
+            height: min(214px, 56vw);
+            background: #F4DFE4;
+            border-radius: 14px;
+            box-shadow: 0 20px 44px rgba(182, 114, 129, 0.18);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            perspective: 900px;
+        }
+
+        /* Ichki qog'oz */
+        .envelope-letter {
+            position: absolute;
+            left: 7%;
+            right: 7%;
+            bottom: 8%;
+            height: 82%;
+            background: #FFFDFB;
+            border-radius: 10px;
+            border: 1px solid #F3E3E7;
+            box-shadow: 0 4px 12px rgba(182, 114, 129, 0.1);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+        }
+
+        .envelope-letter-line {
+            height: 4px;
+            background: #F0D9DF;
+            border-radius: 9999px;
+            margin: 5px 0;
+        }
+
+        /* Old qism (SVG uchburchaklar) */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: 14px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Ochiluvchi qopqoq */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            z-index: 4;
+            transform-origin: top center;
+            transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.26s;
+            pointer-events: none;
+        }
+
+        /* Kichik yurakcha shaklidagi muhr (wax seal) */
+        .envelope-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #E09AA8 0%, #C46F81 65%, #A85769 100%);
+            border: 2px solid #FFF7F4;
+            box-shadow: 0 7px 16px rgba(168, 87, 105, 0.35), inset 0 1px 4px rgba(255, 255, 255, 0.35);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .envelope-wrapper:hover .envelope-seal {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+
+        /* Ochilgan holat */
+        .envelope-wrapper.opening .envelope-seal {
+            transform: translate(-50%, -50%) scale(0.45);
+            opacity: 0;
+        }
+
+        .envelope-wrapper.opening .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.opening .envelope-letter {
+            transform: translateY(-58%);
+        }
+
+        /* Yumshoq suzish animatsiyasi */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .floating-icon {
+            animation: floatSlow 3.8s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .pulse-hint {
+            animation: pulseText 2.4s ease-in-out infinite;
+        }
+
+        /* "Xo'p, yarashamiz" tugmasi */
+        #btn-yes {
+            background: linear-gradient(135deg, #D88C9A 0%, #C47183 100%);
+            box-shadow: 0 8px 22px rgba(196, 113, 131, 0.32);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+            z-index: 20;
+        }
+
+        #btn-yes:hover {
+            box-shadow: 0 12px 26px rgba(196, 113, 131, 0.44);
+        }
+
+        /* "Yo'q" tugmasi */
+        #btn-no {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.5px solid #EBD4DA;
+            color: #6B555D;
+            box-shadow: 0 4px 12px rgba(182, 114, 129, 0.08);
+            transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.2s ease;
+            z-index: 50;
+            touch-action: none;
+            user-select: none;
+        }
+
+        /* Karta chiqish animatsiyasi */
+        .pop-in {
+            animation: popIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(28px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Konfetti canvas */
+        #celebration-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- Orqa fondagi mayin geometrik uchqunlar -->
+    <div id="bg-dust-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Klassik qog'oz konfetti uchun Canvas -->
+    <canvas id="celebration-canvas"></canvas>
+
+    <!-- 1-BOSQICH: Yopiq Konvert Ekrani -->
+    <section id="envelope-screen" class="envelope-wrapper select-none" role="button" tabindex="0" aria-label="Xatni ochish">
+        <div class="envelope">
+            <!-- Ichidagi xat qog'ozi -->
+            <div class="envelope-letter">
+                <div class="w-10 h-1 rounded-full bg-[#E5BCC6] mb-2"></div>
+                <div class="envelope-letter-line w-3/4"></div>
+                <div class="envelope-letter-line w-5/6"></div>
+                <div class="envelope-letter-line w-2/3"></div>
+            </div>
+
+            <!-- Old qism -->
+            <svg class="envelope-front" viewBox="0 0 326 214" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Chap uchburchak -->
+                <polygon points="0,0 163,116 0,214" fill="#FBECEF" />
+                <!-- O'ng uchburchak -->
+                <polygon points="326,0 163,116 326,214" fill="#F6E1E6" />
+                <!-- Pastki uchburchak -->
+                <polygon points="0,214 163,106 326,214" fill="#FFF7F4" />
+            </svg>
+
+            <!-- Ochiluvchi yuqori qopqoq -->
+            <svg class="envelope-flap" viewBox="0 0 326 128" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,0 326,0 163,126" fill="#F0D4DB" />
+                <polygon points="4,0 322,0 163,120" fill="#F8E4E9" />
+            </svg>
+
+            <!-- Qopqoqni ushlab turuvchi bitta kichik yurakcha muhr -->
+            <div class="envelope-seal" aria-hidden="true">
+                <svg class="w-5 h-5 text-[#FFF7F4] drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 20.5s-7.2-4.6-9.1-8.8C1.5 8.6 3.5 5.2 7 5.2c1.9 0 3.5 1 5 2.7 1.5-1.7 3.1-2.7 5-2.7 3.5 0 5.5 3.4 4.1 6.5-1.9 4.2-9.1 8.8-9.1 8.8z"/>
+                </svg>
+            </div>
+        </div>
+
+        <p class="title-font text-2xl sm:text-3xl font-semibold text-[#5A444B] mt-7 tracking-wide text-center px-4">
+            Sizga kichik bir maktub bor...
+        </p>
+        <p class="pulse-hint text-sm sm:text-base text-[#8C6D76] mt-1.5 font-medium text-center px-4">
+            Ochish uchun muhrni bosing
+        </p>
+    </section>
+
+    <!-- 2-BOSQICH: Asosiy Maktub Kartasi (dastlab yashirin) -->
+    <main id="main-card" class="glass-card hidden relative z-10 w-full max-w-md rounded-3xl p-7 sm:p-9 my-6 text-center transition-all">
+        
+        <!-- Savol ekrani -->
+        <div id="question-view">
+            <!-- Nafis inline SVG stiker: kichik moychechak/lola guldasta (yurakchalarsiz) -->
+            <div class="floating-icon mb-5 select-none">
+                <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-[#FBE7EC]/75 shadow-inner border border-[#F3D3DC]">
+                    <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                        <!-- Qog'oz o'ram -->
+                        <path d="M27 45L40 69L53 45H27Z" fill="#FFF7F0" stroke="#D8B6BF" stroke-width="1.8" stroke-linejoin="round"/>
+                        <!-- Barglar -->
+                        <path d="M36 46C29 41 26 33 27 28C32 30 37 36 39 45" fill="#A8C3B0"/>
+                        <path d="M44 46C51 41 54 33 53 28C48 30 43 36 41 45" fill="#B5CEBC"/>
+                        <path d="M40 46V27" stroke="#8EAD97" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Lola guli (markazda) -->
+                        <path d="M33 26C33 19 40 14 40 14C40 14 47 19 47 26C47 30.5 43.8 33 40 33C36.2 33 33 30.5 33 26Z" fill="#E6A4B4"/>
+                        <path d="M40 14C40 14 43 19 43 26C43 29.8 41.6 32 40 33C38.4 32 37 29.8 37 26C37 19 40 14 40 14Z" fill="#D88C9A"/>
+                        <!-- Chapdagi kichik gul -->
+                        <circle cx="29" cy="31" r="6" fill="#E8E0F2"/>
+                        <circle cx="29" cy="31" r="2.5" fill="#F2C879"/>
+                        <!-- O'ngdagi kichik gul -->
+                        <circle cx="51" cy="31" r="6" fill="#FFF2D6"/>
+                        <circle cx="51" cy="31" r="2.5" fill="#E6A4B4"/>
+                        <!-- Lenta bantik -->
+                        <path d="M34 52C31 49.5 29 52.5 32 54.5C34 55.8 37 54 40 53C43 54 46 55.8 48 54.5C51 52.5 49 49.5 46 52C43.5 54 41.5 53.5 40 53C38.5 53.5 36.5 54 34 52Z" fill="#D88C9A"/>
+                        <circle cx="40" cy="53" r="2.2" fill="#C47183"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Sarlavha -->
+            <h1 class="title-font text-3xl sm:text-4xl font-bold text-[#4F3B42] mb-3 tracking-wide">
+                Keling, yarashaylik?
+            </h1>
+
+            <!-- Taglavha -->
+            <p class="text-[#725B63] text-[15px] sm:text-base font-medium mb-8 leading-relaxed px-1">
+                Bilaman, xafa qilib qo‘ygan bo‘lishim mumkin. Lekin chin dildan aytaman — munosabatimiz men uchun juda qadrli. Keling, hammasini unutib, yana chiroyli muloqot qilaylik.
+            </p>
+
+            <!-- Tugmalar maydoni -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 min-h-[60px]">
+                <button 
+                    id="btn-yes" 
+                    type="button"
+                    class="w-full sm:w-auto px-8 py-3.5 rounded-2xl text-white font-semibold text-base sm:text-lg cursor-pointer whitespace-nowrap"
+                >
+                    Xo‘p, yarashamiz
+                </button>
+
+                <button 
+                    id="btn-no" 
+                    type="button"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-semibold text-base cursor-pointer whitespace-nowrap"
+                >
+                    Yo‘q
+                </button>
+            </div>
+        </div>
+
+        <!-- Rozilikdan keyingi ekran (dastlab yashirin) -->
+        <div id="success-view" class="hidden">
+            <!-- Nafis inline SVG stiker: kitob va lentali shirinlik -->
+            <div class="floating-icon mb-5 select-none">
+                <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-[#FBF0F3] shadow-inner border border-[#F3D3DC]">
+                    <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                        <!-- Kitob asosi -->
+                        <rect x="14" y="42" width="38" height="22" rx="4" fill="#E4D7EC" stroke="#BFA9CE" stroke-width="1.6"/>
+                        <rect x="17" y="46" width="32" height="14" rx="2" fill="#FFFDF9"/>
+                        <!-- Xatcho'p lentasi -->
+                        <path d="M27 42V55L30.5 52L34 55V42" fill="#D88C9A"/>
+                        <!-- Kapkeyk / shirinlik -->
+                        <path d="M46 47L49 63H63L66 47H46Z" fill="#F2C89D" stroke="#D5A679" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M44 47C44 40 49 36 56 36C63 36 68 40 68 47H44Z" fill="#FBE1E7" stroke="#E0A7B5" stroke-width="1.5"/>
+                        <path d="M49 37C49 32.5 52.5 30 56 30C59.5 30 63 32.5 63 37" fill="#FFF7F4" stroke="#E0A7B5" stroke-width="1.5"/>
+                        <!-- Olcha / bezak -->
+                        <circle cx="56" cy="27" r="3.5" fill="#D88C9A"/>
+                        <path d="M56 23.5C57.5 21 60 20 62 20" stroke="#8EAD97" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h2 class="title-font text-3xl sm:text-3xl font-bold text-[#4F3B42] mb-3 leading-snug">
+                Bilardim, rozi bo‘lasiz!
+            </h2>
+
+            <p class="text-[#C47183] text-base sm:text-lg font-bold mb-2 leading-relaxed">
+                Bitta kitob va shirinlik mendan!
+            </p>
+            <p class="text-[#7E666E] text-sm sm:text-base font-medium mb-6 leading-relaxed">
+                Qachon bo‘sh bo‘lsangiz, bemalol xabar bering.
+            </p>
+
+            <!-- Ajratuvchi nafis chiziq -->
+            <div class="flex items-center gap-3 my-6" aria-hidden="true">
+                <span class="flex-1 h-px bg-gradient-to-r from-transparent via-[#E5C2CB] to-[#E5C2CB]"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D88C9A]"></span>
+                <span class="flex-1 h-px bg-gradient-to-l from-transparent via-[#E5C2CB] to-[#E5C2CB]"></span>
+            </div>
+
+            <!-- Alohida, o'qishga qulay shaxsiy maktub bloki -->
+            <div class="personal-letter-box letter-font text-left rounded-2xl p-5 sm:p-6 max-h-[52vh] overflow-y-auto mb-7 space-y-4 text-[#4A3B40] text-[15px] sm:text-[15.5px] leading-relaxed border border-[#F2E2E6]">
+                <p>Iltimos, oxirigacha o‘qing.</p>
+
+                <p>Bugun kayfiyatingizni ko‘rib xursand bo‘ldim. To‘g‘risi, juda xursand bo‘ldim. Balkim, yaxshiligingizni ko‘rsatishga harakat qilgandirsiz, balkim, rostdan ham yaxshidir. Bilmayman. Ammo nima bo‘lsa ham, sizning oz bo‘lsa-da quvonch bilan gapirganingiz men uchun katta xursandchilikka sabab bo‘ldi.</p>
+
+                <p>Menga keladigan bo‘lsak, men xafa yoki siqilayotgan emasdim. Aslida, sizga aytadigan gapim bor edi, qalbimdagi gaplarni aytmoqchi edim. Lekin men sizning kelishingizni bilmagandim. Shuning uchun hali tayyor emas edim.</p>
+
+                <p>Siz kelgan paytda g‘azab va aql birgalikda namoyon bo‘lib turishgan, qalbim esa uyquda edi. Bilaman, bu gaplarim g‘alati tuyulishi mumkin, lekin bu ayni haqiqat. Chunki g‘azab va aql birlashgan payt — ularning eng kuchli payti bo‘ladi. Ularni hech narsa yenga olmaydi. Ular o‘ylamasdan, o‘z xayollaridan o‘tkazgan gaplarini aytaverishadi. Aks holda, siz mendan xafa bo‘lib qolardingiz. Men mana shundan qo‘rqdim.</p>
+
+                <p>Agar kelishingizni bilganimda, o‘zimni tayyorlab turardim va sizga qalbimdagi gaplarni aytgan bo‘lardim. Nega desangiz, qalbning gapini aql, aqlning gapini esa qalb ayta olmaydi. Bunday vaqtda eng yaxshi yo‘l — sukutdir. Men esa mana shu yo‘lni tanladim.</p>
+
+                <p>Gapirmaganimning yana bir sababi bor: bugun o‘zi umuman gapirmayotgan edim. Domla gapirsa, javob qaytarayotgan edim, xolos. Nega deganda, o‘zim bilan o‘zim gaplashayotgan, qilmoqchi bo‘lgan ishlarimni rejalashtirayotgan edim. Ikkinchi sabab mana shu.</p>
+
+                <p>Bular uchun yana bir bor uzr so‘rayman.</p>
+
+                <p>Lekin qarorim hamon o‘sha-o‘sha. Chunki bu masalada QALB hech qachon gapga kirmaydi. Balkim, g‘azab, nafs va aql birlashsa ham, bu masalada qalb albatta g‘olib bo‘ladi. Ularni bir turtib chetga chiqaradi. Hatto men o‘zim ham tomoshabin bo‘lib qolaman. Bu esa ayni haqiqat.</p>
+
+                <p>O‘sha kuni aytgan gaplarimni, rostini aytsam, eslay olmayman. Eslay olsam ham, tushuna olmayman. Axir, men qanday qilib bu gaplarni gapira oldim, o‘zim ham hayronman.</p>
+
+                <p>Lekin sizdan bir iltimos: yaxshilab o‘ylab ko‘ring. Agar menga ishonsangiz, qabul qila olsangiz, oldingizda bir misqolcha hurmatim bo‘lsa, bu taklifimni yana bir bor o‘ylab ko‘ring.</p>
+
+                <p>Chunki qalb Allohning qo‘lida. U qayerga bursa, inson ana o‘sha tomonga qarab ketadi. Axir, bu tuyg‘u ham o‘z-o‘zidan, mening xohishimga qarab kelgani yo‘q-ku. Men ataylab sizni yoqtirib qolmadim-ku. Bu mening qo‘limda emas.</p>
+
+                <p>Iltimos, yaxshilab o‘ylab, ozgina qalbingizga quloq solib, keyin qaror qabul qiling.</p>
+
+                <p>Bilaman, bu gaplarim to‘g‘ri emas. Hozir qandaydir munosabat qurib yurish ham to‘g‘ri emasligini men ham bilaman. Men ham bunday qilib sizni ham, o‘zimni ham o‘qishdan chalg‘itib yurmoqchi emasman.</p>
+
+                <p>Bularning barchasi qalbimdagi tuyg‘ularni sizga yetkazish va siz bilan ahdlashish edi.</p>
+
+                <p>Iltimos, bu gaplarimni yaxshilab o‘ylab ko‘ring. Shoshilinch qaror qabul qilishingizni istamayman. Faqat sizdan bir narsani so‘rayman: imkoningiz bo‘lganda, qanday qarorga kelganingizni menga bildiring. Javobingiz qanday bo‘lishidan qat'i nazar, uni hurmat qilaman. Faqat noaniqlikda qolib ketishni istamayman.</p>
+
+                <p>Xayr, sog‘ bo‘ling!</p>
+            </div>
+
+            <button 
+                id="btn-restart" 
+                type="button"
+                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/95 hover:bg-white text-[#8C616F] border border-[#EDD4DC] font-semibold text-sm shadow-sm transition active:scale-95 cursor-pointer"
+            >
+                <span>↻</span> Qaytadan boshlash
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        // Telegram Bot API sozlamalari (o'zingizning ma'lumotlaringizni yozing)
+        const BOT_TOKEN = "BU_YERGA_BOT_TOKEN_QO‘YING";
+        const CHAT_ID = "BU_YERGA_CHAT_ID_QO‘YING";
+
+        (function() {
+            // DOM elementlar
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const mainCard = document.getElementById('main-card');
+            const btnYes = document.getElementById('btn-yes');
+            const btnNo = document.getElementById('btn-no');
+            const btnRestart = document.getElementById('btn-restart');
+            const questionView = document.getElementById('question-view');
+            const successView = document.getElementById('success-view');
+            const bgContainer = document.getElementById('bg-dust-container');
+            const canvas = document.getElementById('celebration-canvas');
+            const ctx = canvas.getContext('2d');
+
+            // "Yo'q" tugmasining matnlari
+            const politeTexts = [
+                "Rostdanmi?",
+                "Adashdingiz shekilli 😉",
+                "Qochdim!",
+                "Yaxshilab o‘ylab ko‘ring",
+                "Baribir bosolmaysiz"
+            ];
+
+            let escapeCount = 0;
+            let yesScale = 1;
+            let isNoFloating = false;
+            let hasAccepted = false;
+            let isOpeningEnvelope = false;
+            let animationFrameId = null;
+            let particles = [];
+
+            // Rozilik bildirilmasdan oynani yopishga urinilsa, standart ogohlantirish
+            window.addEventListener('beforeunload', (e) => {
+                if (!hasAccepted) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                }
+            });
+
+            // Telegram botga xabar yuborish funksiyasi
+            async function sendTelegramNotification(noCount) {
+                if (
+                    !BOT_TOKEN ||
+                    !CHAT_ID ||
+                    BOT_TOKEN.includes("BU_YERGA_") ||
+                    CHAT_ID.includes("BU_YERGA_")
+                ) {
+                    console.info("Telegram Bot token yoki Chat ID hali kiritilmagan.");
+                    return;
+                }
+
+                const message = `Ular yarashishga rozi bo'ldilar!\n"Yo'q" tugmasini bosishga urinishlar: ${noCount} marta.`;
+
+                try {
+                    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            chat_id: CHAT_ID,
+                            text: message
+                        })
+                    });
+                } catch (error) {
+                    console.error("Telegram xabarini yuborishda xatolik:", error);
+                }
+            }
+
+            // Orqa fondagi mayin gulbarg va uchqunlarni yaratish
+            function createBgDust() {
+                const colors = ['#F4C6D2', '#E2D4F0', '#F7DEC1', '#FBE0E6', '#E8D5DE'];
+                for (let i = 0; i < 14; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'bg-dust' + (Math.random() > 0.45 ? ' petal' : '');
+                    const size = Math.random() * 8 + 5;
+                    el.style.width = size + 'px';
+                    el.style.height = (el.classList.contains('petal') ? size * 0.72 : size) + 'px';
+                    el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    el.style.left = Math.random() * 96 + 'vw';
+                    el.style.animationDuration = (Math.random() * 10 + 13) + 's';
+                    el.style.animationDelay = (Math.random() * 12) + 's';
+                    bgContainer.appendChild(el);
+                }
+            }
+
+            // Konvert ochish animatsiyasi
+            function openEnvelope() {
+                if (isOpeningEnvelope) return;
+                isOpeningEnvelope = true;
+                envelopeScreen.classList.add('opening');
+
+                setTimeout(() => {
+                    envelopeScreen.style.opacity = '0';
+                    envelopeScreen.style.transform = 'scale(0.96) translateY(-10px)';
+                }, 750);
+
+                setTimeout(() => {
+                    envelopeScreen.classList.add('hidden');
+                    mainCard.classList.remove('hidden');
+                    mainCard.classList.add('pop-in');
+                }, 1080);
+            }
+
+            envelopeScreen.addEventListener('click', openEnvelope);
+            envelopeScreen.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openEnvelope();
+                }
+            });
+
+            // Canvas o'lchamini oynaga moslash
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // "Yo'q" tugmasini ekranning tasodifiy joyiga qochirish
+            function moveNoButton(e) {
+                if (e && e.cancelable) {
+                    e.preventDefault();
+                }
+
+                const nextText = politeTexts[escapeCount % politeTexts.length];
+                btnNo.textContent = nextText;
+                escapeCount++;
+
+                // "Mayli, rozi" tugmasini biroz kattalashtirish
+                yesScale = Math.min(1.65, yesScale + 0.1);
+                btnYes.style.transform = `scale(${yesScale})`;
+
+                if (!isNoFloating) {
+                    const rect = btnNo.getBoundingClientRect();
+                    document.body.appendChild(btnNo);
+                    btnNo.style.position = 'fixed';
+                    btnNo.style.width = 'auto';
+                    btnNo.style.left = rect.left + 'px';
+                    btnNo.style.top = rect.top + 'px';
+                    btnNo.style.margin = '0';
+                    isNoFloating = true;
+                }
+
+                const btnRect = btnNo.getBoundingClientRect();
+                const btnW = btnRect.width || 120;
+                const btnH = btnRect.height || 48;
+
+                const padding = 20;
+                const maxX = Math.max(padding, window.innerWidth - btnW - padding);
+                const maxY = Math.max(padding, window.innerHeight - btnH - padding);
+
+                const currentX = parseFloat(btnNo.style.left) || 0;
+                const currentY = parseFloat(btnNo.style.top) || 0;
+                let randomX, randomY;
+                let attempts = 0;
+
+                do {
+                    randomX = padding + Math.random() * (maxX - padding);
+                    randomY = padding + Math.random() * (maxY - padding);
+                    attempts++;
+                } while (
+                    Math.hypot(randomX - currentX, randomY - currentY) < 90 && 
+                    attempts < 10
+                );
+
+                requestAnimationFrame(() => {
+                    btnNo.style.left = `${randomX}px`;
+                    btnNo.style.top = `${randomY}px`;
+                });
+            }
+
+            btnNo.addEventListener('mouseenter', moveNoButton);
+            btnNo.addEventListener('mouseover', moveNoButton);
+            btnNo.addEventListener('touchstart', moveNoButton, { passive: false });
+            btnNo.addEventListener('click', moveNoButton);
+
+            // Klassik qog'oz konfetti (mayin pushti, oltin, krem va lavanda — yurakchalarsiz)
+            function launchCelebration() {
+                particles = [];
+                const colors = ['#D88C9A', '#F3B6C4', '#E6C27A', '#FFF4E8', '#C9B4DF', '#F8D7DF', '#EED8A8'];
+                const total = 120;
+
+                for (let i = 0; i < total; i++) {
+                    const isCircle = Math.random() < 0.35;
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: -20 - Math.random() * canvas.height * 0.4,
+                        size: isCircle ? (Math.random() * 5 + 4) : (Math.random() * 8 + 6),
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        speedY: Math.random() * 3.4 + 1.8,
+                        speedX: (Math.random() - 0.5) * 2.8,
+                        rotation: Math.random() * 360,
+                        rotationSpeed: (Math.random() - 0.5) * 8,
+                        isCircle: isCircle
+                    });
+                }
+
+                if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                animateCelebration();
+            }
+
+            function animateCelebration() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                let activeCount = 0;
+                for (let p of particles) {
+                    p.y += p.speedY;
+                    p.x += p.speedX + Math.sin(p.y * 0.02) * 0.7;
+                    p.rotation += p.rotationSpeed;
+
+                    if (p.y < canvas.height + 40) {
+                        activeCount++;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.fillStyle = p.color;
+
+                    if (p.isCircle) {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.58);
+                    }
+                    ctx.restore();
+                }
+
+                if (activeCount > 0) {
+                    animationFrameId = requestAnimationFrame(animateCelebration);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            // "Mayli, rozi" tugmasi bosilganda
+            btnYes.addEventListener('click', () => {
+                hasAccepted = true;
+                sendTelegramNotification(escapeCount);
+
+                btnNo.style.display = 'none';
+
+                mainCard.classList.remove('pop-in', 'max-w-md');
+                mainCard.classList.add('max-w-xl');
+                void mainCard.offsetWidth;
+                questionView.classList.add('hidden');
+                successView.classList.remove('hidden');
+                mainCard.classList.add('pop-in');
+
+                launchCelebration();
+            });
+
+            // "Qaytadan boshlash" — konvert animatsiyasidan boshlash
+            btnRestart.addEventListener('click', () => {
+                if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                escapeCount = 0;
+                yesScale = 1;
+                hasAccepted = false;
+                isOpeningEnvelope = false;
+                btnYes.style.transform = 'scale(1)';
+
+                const buttonsContainer = questionView.querySelector('div.flex');
+                if (isNoFloating) {
+                    buttonsContainer.appendChild(btnNo);
+                    btnNo.style.position = '';
+                    btnNo.style.left = '';
+                    btnNo.style.top = '';
+                    btnNo.style.width = '';
+                    btnNo.style.margin = '';
+                    isNoFloating = false;
+                }
+                btnNo.textContent = "Yo‘q";
+                btnNo.style.display = '';
+
+                successView.classList.add('hidden');
+                questionView.classList.remove('hidden');
+                mainCard.classList.add('hidden', 'max-w-md');
+                mainCard.classList.remove('pop-in', 'max-w-xl');
+
+                envelopeScreen.classList.remove('hidden', 'opening');
+                envelopeScreen.style.opacity = '1';
+                envelopeScreen.style.transform = '';
+            });
+
+            // Ishga tushirish
+            createBgDust();
+        })();
+    </script>
+</body>
+</html>
